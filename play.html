@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Play GATO in your browser</title>
+  <meta name="claude:search" content="A free 3D playground in the browser from the makers of GATO, the VR cat game. Run, climb, swing and throw with Gato's two arms, from behind or through the cat's eyes, and try to reach the top of a small Only Up climb.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#1d1e3c">
+  <meta name="description" content="Run, climb, swing and throw as Gato, right in your browser.">
+  <meta property="og:title" content="Play GATO in your browser">
+  <meta property="og:image" content="assets/img/art/playground.webp">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/play.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/vendor/three.min.js"></script>
+  <script defer src="assets/js/vendor/rapier.min.js"></script>
+  <script defer src="assets/js/model/gato-model.js"></script>
+  <script defer src="assets/js/gato3d.js"></script>
+  <script defer src="assets/js/through.js"></script>
+  <script defer src="assets/js/player.js"></script>
+  <script defer src="assets/js/course.js"></script>
+  <script defer src="assets/js/input.js"></script>
+  <script defer src="assets/js/play.js"></script>
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="3D playground with Gato"></canvas>
+  <div id="dot" aria-hidden="true"></div>
+  <div class="info"><p>Height <b id="high">0.0</b> m</p><ul id="goals"></ul></div>
+  <div class="top"><button id="cam" type="button">Paws view</button><button id="again" type="button">Restart</button><button id="tune-btn" type="button" aria-expanded="false" aria-controls="tune">Settings</button><button id="pause" type="button">Help</button><button class="sound-btn" type="button" aria-label="Sound effects">Sound</button></div>
+  <div id="toast" role="status"></div>
+  <div class="paws"><button class="paw" id="paw-l" type="button" tabindex="-1" aria-label="Left paw"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h3v4H5zM9 1h3v4H9zM1 4h3v4H1zM13 4h2v4h-2zM5 7h6v1h1v2h1v4h-3v-1H7v1H4v-4h1z"/></svg></button><button class="paw" id="paw-r" type="button" tabindex="-1" aria-label="Right paw"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h3v4H5zM9 1h3v4H9zM1 4h3v4H1zM13 4h2v4h-2zM5 7h6v1h1v2h1v4h-3v-1H7v1H4v-4h1z"/></svg></button></div>
+  <button id="jump" type="button">Jump</button><div id="stick" aria-hidden="true"><div id="knob"></div></div>
+
+  <section id="tune" hidden aria-label="Settings"><h2>Settings <button id="tune-x" type="button">Done</button></h2><div id="dials"></div><div class="go"><button id="tune-copy" type="button">Copy my settings</button><button id="tune-reset" type="button">Reset</button></div><textarea id="tune-out" rows="4" readonly hidden aria-label="Your settings"></textarea></section>
+
+  <div id="menu"><div class="sheet">
+    <div class="head"><h1>Playground</h1><a class="back" href="index.html">Back to the website</a></div>
+    <p id="lead">Get around the way you do in GATO: with your arms. Five things to try, and one very tall climb. Ready for more? <a href="town.html">Take him to the town</a>, or <a href="climb.html">climb 250 metres</a>.</p>
+    <dl class="keys for-mouse">
+      <div><dt>W A S D, Shift</dt><dd>Run, run faster</dd></div>
+      <div><dt>Hold left or right mouse button</dt><dd>Grab with that paw (or Q and E)</dd></div>
+      <div><dt>Pull the mouse down while holding</dt><dd>Haul yourself up. Let go mid-pull to fling</dd></div>
+      <div><dt>Space</dt><dd>Jump, or kick off a wall</dd></div>
+      <div><dt>W while holding</dt><dd>Climb steadily, without the mouse</dd></div>
+      <div><dt>V, F, R, T, Esc</dt><dd>Swap camera, throw, restart, settings, this help. The wheel zooms</dd></div>
+    </dl>
+    <dl class="keys for-touch">
+      <div><dt>Left thumb</dt><dd>Drag to run. Push further to run faster</dd></div>
+      <div><dt>Right side</dt><dd>Drag to look around</dd></div>
+      <div><dt>Hold a paw button</dt><dd>Grab with that paw</dd></div>
+      <div><dt>Slide down while holding a paw</dt><dd>Haul yourself up. Let go mid-pull to fling</dd></div>
+    </dl>
+    <div class="go"><button class="big" id="play" type="button" disabled>Loading</button><a class="btnlink" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a><span class="for-mouse">Gamepads work too: triggers are paws, A jumps.</span></div>
+  </div></div>
+</body>
+</html>

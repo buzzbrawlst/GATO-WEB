@@ -1,0 +1,51 @@
+@font-face { font-family: "Gato Block"; src: url(../fonts/gato-block.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rubik; font-weight: 400; src: url(../fonts/rubik-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rubik; font-weight: 500; src: url(../fonts/rubik-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rubik; font-weight: 700; src: url(../fonts/rubik-700.woff2) format("woff2"); font-display: swap; }
+:root { --navy: #14141f; --navy-2: #2b2d57; --cream: #f3dcb1; --red: #b52d25; --red-dark: #7f1c18; --mint: #9fd8c4; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #8ccbee; color: var(--navy); font: 16px/1.5 Rubik, sans-serif; overscroll-behavior: none; }
+[hidden] { display: none !important; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+button { font: 700 16px/1 Rubik, sans-serif; color: var(--cream); background: var(--navy); border: 0; min-height: 44px; padding: 0 16px; cursor: pointer; touch-action: manipulation; }
+button:hover { background: var(--navy-2); } :focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; } button[disabled] { opacity: .7; cursor: wait; }
+.big { background: var(--red); font: 26px/1 "Gato Block", monospace; min-height: 60px; padding: 0 34px 6px; box-shadow: inset 0 -7px var(--red-dark); } .big:hover { background: #c5352c; }
+
+.top { position: fixed; right: 16px; top: 16px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.info { position: fixed; left: 16px; top: 16px; background: #0a0a12e0; color: var(--cream); padding: 12px 16px; pointer-events: none; } .info p { margin: 0; font-weight: 700; } .info b { font: 26px/1 "Gato Block", monospace; }
+.info ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 15px; line-height: 1.55; } .info li::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; box-shadow: inset 0 0 0 2px var(--cream); } .info li.done { color: var(--mint); } .info li.done::before { background: var(--mint); box-shadow: none; }
+#dot { position: fixed; left: 50%; top: 50%; width: 8px; height: 8px; translate: -50% -50%; background: #fff; box-shadow: 0 0 0 2px #0a0a1290; pointer-events: none; opacity: .75; } #dot[data-kind="rough"], #dot[data-kind="edge"], #dot[data-kind="pick"] { width: 16px; height: 16px; background: #a8e35a; opacity: 1; } #dot[data-kind="plain"] { width: 13px; height: 13px; background: #ffc84a; opacity: 1; } #dot[data-kind="slick"] { width: 13px; height: 13px; background: #f0503c; opacity: 1; } #dot[data-kind="held"] { opacity: 0; }
+html:not([data-playing="1"]) :is(#dot, .info, .paws, #jump, #stick) { visibility: hidden; }
+#toast { position: fixed; left: 50%; bottom: 110px; translate: -50% 0; background: var(--navy); color: var(--cream); font-weight: 700; padding: 10px 18px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw; text-align: center; } #toast[data-on="1"] { opacity: 1; }
+
+.paws { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; display: flex; gap: 14px; pointer-events: none; }
+.paw { width: 60px; height: 60px; min-height: 0; padding: 0; display: grid; place-items: center; background: #0a0a12b0; color: #e2978d; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; } .paw svg { width: 62%; } #paw-r svg { scale: -1 1; } .paw[data-state="want"] { background: var(--navy-2); color: #fff; } .paw[data-state="held"] { background: #7fae17; color: #fff; }
+#jump, #stick { display: none; }
+[data-touch="true"] .paws { left: auto; right: 14px; bottom: calc(22px + env(safe-area-inset-bottom)); translate: 0 0; gap: 10px; } [data-touch="true"] .paw { width: 82px; height: 82px; pointer-events: auto; }
+[data-touch="true"] #jump { display: block; position: fixed; right: 14px; bottom: calc(116px + env(safe-area-inset-bottom)); width: 82px; height: 60px; padding: 0; background: #b52d25d8; touch-action: none; }
+[data-touch="true"] #stick { display: block; position: fixed; left: 84px; top: calc(100% - 96px); width: 112px; height: 112px; margin: -56px; border-radius: 50%; background: #0a0a1250; border: 3px solid #f3dcb1a0; pointer-events: none; } #knob { position: absolute; inset: 28px; border-radius: 50%; background: #f3dcb1d0; }
+
+#menu { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; overflow: auto; background: linear-gradient(90deg, #0a0a12a0, #0a0a1240); }
+.sheet { background: #0a0a12f2; color: var(--cream); width: min(760px, 100%); padding: clamp(18px, 4vw, 34px); display: grid; gap: 16px; } .sheet h1 { margin: 0; font: 400 clamp(32px, 7vw, 52px)/1 "Gato Block", monospace; color: var(--cream); text-wrap: balance; } .sheet p { margin: 0; max-width: 60ch; }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 24px; margin: 0; } .keys div { display: grid; align-content: start; } .keys dt { font-weight: 700; } .keys dd { margin: 0; }
+[data-touch="true"] .for-mouse, html:not([data-touch="true"]) .for-touch { display: none; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+
+#tune { position: fixed; right: 16px; top: 76px; width: min(320px, calc(100vw - 32px)); max-height: calc(100dvh - 92px); overflow: auto; background: #0a0a12f2; color: var(--cream); padding: 16px 18px; } #tune h2 { margin: 0 0 8px; font: 400 24px/1 "Gato Block", monospace; color: var(--cream); display: flex; justify-content: space-between; align-items: center; } #dials label { display: grid; grid-template-columns: 1fr auto; font-weight: 500; padding: 5px 0; } #dials input { grid-column: 1 / -1; width: 100%; height: 26px; margin: 0; accent-color: var(--red); } #dials output { font-weight: 700; font-variant-numeric: tabular-nums; } #tune .go { margin-top: 10px; gap: 8px; } #tune-out { width: 100%; margin-top: 10px; font: 16px/1.4 Rubik; }
+.sound-btn[aria-pressed="false"] { text-decoration: line-through 2px; opacity: .75; }
+@media (max-width: 640px) { .info { padding: 8px 12px; left: 10px; top: 64px; } #tune { top: 64px; right: 10px; max-height: calc(100dvh - 74px); } .info ul { display: none; } .top { right: 10px; top: 10px; gap: 6px; } .top button { padding: 0 11px; font-size: 14px; } [data-touch="true"] #toast { bottom: 200px; } }
+@media (max-height: 480px) { .info ul { display: none; } .sheet { gap: 10px; } }
+
+/* from behind, the ring on the wall does the aiming; the dot only comes back for throwing */
+html[data-view="third"]:not([data-carry="1"]) #dot { display: none; } html[data-carry="1"] #dot[data-kind="held"] { opacity: .9; }
+
+.sheet p a { color: var(--cream); font-weight: 700; text-underline-offset: 4px; }
+/* small buttons inside dark panels need to stand out from them */
+:is(.sheet, #tune) button:not(.big) { background: #31314f; } :is(.sheet, #tune) button:not(.big):hover { background: #3c3c60; }
+
+/* website additions: way back home, and the Discord in the menu */
+.home-link { position: absolute; left: 0; top: 0; }
+.sheet .btnlink { display: inline-flex; align-items: center; min-height: 60px; padding: 0 22px 6px; background: var(--cream); color: var(--navy); font: 20px/1 "Gato Block", monospace; text-decoration: none; box-shadow: inset 0 -7px #cfae78; } .sheet .btnlink:hover { background: #fff3da; }
+.sheet .back { justify-self: start; font-weight: 700; color: var(--cream); padding: 6px 0; text-underline-offset: 4px; } .sheet .btnlink:focus-visible, .sheet .back:focus-visible { outline-color: var(--cream); }
+.sheet .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; }
+@view-transition { navigation: auto; }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>About GATO</title>
+  <meta name="claude:search" content="All about GATO, the multiplayer VR cat game: what you do, how you run, climb and leap with your arms, what is in it today, what is on the way, where to get it, common questions and a content warning. Near-black page with pictures that build themselves from keyboard characters.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="All about GATO, the multiplayer VR cat game: what you do, how you run, climb and leap with your arms, what is in it today, what is on the way, where to get it, common questions and a content warning. Near-black page with pictures that build themselves from keyboard characters.">
+  <meta name="theme-color" content="#0a0a12">
+  <meta property="og:title" content="About GATO">
+  <meta property="og:description" content="All about GATO, the multiplayer VR cat game: what you do, how you run, climb and leap with your arms, what is in it today, what is on the way, where to get it, common questions and a content warning. Near-black page with pictures that build themselves from keyboard characters.">
+  <meta property="og:image" content="assets/img/art/field-leap.webp">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-512.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/about.css">
+  <script defer src="assets/js/settings.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/about.js"></script>
+  <script defer src="assets/js/pictures.js"></script>
+  <script defer src="assets/js/chars.js"></script>
+</head>
+<body class="p-about">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="home" href="index.html"><img src="assets/img/logo.webp" width="2000" height="782" alt="GATO home"></a>
+    <nav id="nav" aria-label="Pages">
+      <a href="town.html">Play</a>
+      <a href="sandbox.html">Sandbox</a>
+      <a href="climb.html">Only Up</a>
+      <a href="horror.html">Horror</a>
+      <a href="maps.html">Maps</a>
+      <a href="stuff.html">Stuff</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a class="btn" href="https://discord.gg/CUHyvA29Zw">Discord</a>
+    </nav>
+    <button class="sound-btn" type="button" aria-label="Sound effects" aria-pressed="true">
+      <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h2v4H0zM2 3h1v6H2zM3 2h1v8H3zM4 1h2v10H4z"/><path class="snd-on" d="M7 4h1v4H7zM9 2h1v1h1v6h-1v1H9V9h1V3H9z"/><path class="snd-off" d="M7 4h1v1H7zM8 5h1v1h1V5h1V4h1v1h-1v1h-1v1h1v1h1v1h-1V8h-1V7H9v1H8v1H7V8h1V7h1V6H8z"/></svg>
+    </button>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h12v2H0zM0 5h12v2H0zM0 9h12v2H0z"/></svg>
+    </button>
+  </header>
+  <main id="main">
+
+    <section class="you" aria-labelledby="you-h">
+      <div class="you-copy">
+        <h1 id="you-h">You are the cat</h1>
+        <p class="lead">You get two long arms, a very expressive face and a lot of friends to annoy. Meet in the lobby, pick a gamemode and cause a problem.</p>
+        <div class="row"><a class="btn big" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a><span class="soon" data-sidequest="cream">Coming soon on SideQuest</span></div>
+        <p class="invite">discord.gg/CUHyvA29Zw <button type="button" class="copy" id="copy" data-copy="https://discord.gg/CUHyvA29Zw">Copy link</button></p>
+      </div>
+      <img src="assets/img/gato/hooray.webp" width="580" height="578" alt="A tan cat with both long arms in the air, laughing" data-chars="gato/hooray">
+    </section>
+
+    <section class="band news" id="news" aria-labelledby="news-h" hidden>
+      <div class="wrap split-a"><h2 id="news-h">News</h2><ol id="news-list"></ol></div>
+    </section>
+
+    <section class="band move" aria-labelledby="move-h">
+      <div class="wrap">
+        <div class="top-line"><h2 id="move-h">No buttons for legs</h2><p class="lead">There is no stick to push you along. You move by moving your arms, so getting around is half the fun. <a href="play.html">Try it in your browser</a></p></div>
+        <div class="moves">
+          <div><img src="assets/img/gato/run.webp" width="662" height="586" alt="Gato running on his long arms" data-chars="gato/run" loading="lazy"><h3>Run</h3><p>Push off the ground, one arm after the other.</p></div>
+          <div><img src="assets/img/gato/climb.webp" width="440" height="584" alt="Gato from behind, reaching up a wall" data-chars="gato/climb" loading="lazy"><h3>Climb</h3><p>Grab hold, pull down, and the rest of the cat follows.</p></div>
+          <div><img src="assets/img/gato/leap.webp" width="760" height="430" alt="A grey cat flying through the air, arms out" data-chars="gato/leap" loading="lazy"><h3>Leap</h3><p>Throw yourself and hope there is something to land on.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="now" aria-label="What is in GATO">
+      <div class="have"><h2>In the game</h2>
+        <ul>
+          <li><a href="maps.html#lobby">The lobby</a><span>Hang out with your friends before you pick a gamemode.</span></li>
+          <li><a href="sandbox.html">Sandbox</a><span>Guns, rocket launchers, explosive barrels and vapes, in a <a href="maps.html#field">grassy field</a> or a <a href="maps.html#town">rainy town</a>.</span></li>
+          <li><a href="horror.html">Horror</a><span>A <a href="maps.html#school">dark school</a>, and a monster with far too many teeth.</span></li>
+          <li><b>VR and flatscreen</b><span>Made for VR, with some crossplay for flatscreen PC players.</span></li>
+        </ul></div>
+      <div class="next-up"><h2>On the way</h2>
+        <ul><li>More gamemodes</li><li>More maps</li><li>More monsters</li><li>More cat chaos</li></ul>
+        <p>Got an idea? <a href="https://discord.gg/CUHyvA29Zw">Tell us in the Discord.</a></p>
+        <img src="assets/img/gato/barrel.webp" width="408" height="532" alt="Gato hugging an explosive barrel and looking pleased about it" data-chars="gato/barrel" loading="lazy"></div>
+    </section>
+
+    <section class="band qa">
+      <div class="wrap">
+        <div class="qa-side"><h2>Before you pounce</h2><img src="assets/img/gato/shrug.webp" width="760" height="397" alt="Gato shrugging" data-chars="gato/shrug" loading="lazy"></div>
+        <div class="qs">
+          <details open><summary>What do I actually do?</summary><p>Hang out in the lobby with friends, then pick a gamemode. <a href="sandbox.html">Sandbox</a> is for spawning guns, rocket launchers, explosive barrels and vapes. <a href="horror.html">Horror</a> is for being hunted through an abandoned school.</p></details>
+          <details><summary>Where can I get it?</summary><p>GATO is on its way to SideQuest, but the page is not public yet. Join the <a href="https://discord.gg/CUHyvA29Zw">Discord</a> and ask there in the meantime.</p></details>
+          <details><summary>Is it multiplayer?</summary><p>Yes. GATO is a multiplayer game, made for running around with your friends.</p></details>
+          <details><summary>Does everything work across VR and PC?</summary><p>There is some crossplay, not full crossplay. Ask in the <a href="https://discord.gg/CUHyvA29Zw">Discord</a> for what works together right now.</p></details>
+          <details><summary>Is the game finished?</summary><p>No, and that is the fun part. More gamemodes, maps, monsters and cat chaos are on the way.</p></details>
+          <details><summary>Will I get motion sick?</summary><p>You move by swinging your arms, and that feels different for everyone. If you are new to VR, start with short sessions and take breaks.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band warn" aria-labelledby="warn-h">
+      <div class="wrap">
+        <div class="warn-pic"><img src="assets/img/moods/sad.webp" width="760" height="760" alt="Gato looking sorry about all this" data-chars="moods/sad" loading="lazy"></div>
+        <div class="stack"><h2 id="warn-h">It looks cute. It is not only cute.</h2>
+        <p class="lead">GATO contains:</p>
+        <ul><li>Blood</li><li>Gore</li><li>Violence</li><li>Horror</li><li>Vaping</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img src="assets/img/logo.webp" width="2000" height="782" alt="GATO" loading="lazy">
+        <p>A multiplayer VR game where you play as a cat. Still growing.</p>
+        <p class="row"><a class="btn" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a></p>
+        <p><span class="soon" data-sidequest="cream">Coming soon on SideQuest</span></p>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="town.html">Play</a></li>
+        <li><a href="sandbox.html">Sandbox</a></li>
+        <li><a href="climb.html">Only Up</a></li>
+        <li><a href="horror.html">Horror</a></li>
+        <li><a href="maps.html">Maps</a></li>
+        <li><a href="stuff.html">Stuff</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://discord.gg/CUHyvA29Zw">Discord</a></li>
+      </ul>
+      <div><p><strong>Content warning</strong><br>GATO contains blood, gore, violence, horror and vaping.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

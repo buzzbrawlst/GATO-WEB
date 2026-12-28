@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GATO Horror</title>
+  <meta name="claude:search" content="The Horror gamemode of GATO, with a playable flashlight game: sweep a dark school hallway for a toothy monster and keep your light on it until the bell rings. Below, a monster made of keyboard characters that only shows itself in your light, and a school notice board to read in the dark. There is a switch to turn the jump scare off.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Horror gamemode of GATO, with a playable flashlight game: sweep a dark school hallway for a toothy monster and keep your light on it until the bell rings. Below, a monster made of keyboard characters that only shows itself in your light, and a school notice board to read in the dark. There is a switch to turn the jump scare off.">
+  <meta name="theme-color" content="#0a0a12">
+  <meta property="og:title" content="GATO Horror">
+  <meta property="og:description" content="The Horror gamemode of GATO, with a playable flashlight game: sweep a dark school hallway for a toothy monster and keep your light on it until the bell rings. Below, a monster made of keyboard characters that only shows itself in your light, and a school notice board to read in the dark. There is a switch to turn the jump scare off.">
+  <meta property="og:image" content="assets/img/art/field-leap.webp">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-512.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/games.css">
+  <script defer src="assets/js/settings.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/vendor/three.min.js"></script>
+  <script defer src="assets/js/model/gato-model.js"></script>
+  <script defer src="assets/js/gato3d.js"></script>
+  <script defer src="assets/js/horror.js"></script>
+  <script defer src="assets/js/pictures.js"></script>
+  <script defer src="assets/js/chars.js"></script>
+  <script defer src="assets/js/board.js"></script>
+</head>
+<body class="p-horror">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="home" href="index.html"><img src="assets/img/logo.webp" width="2000" height="782" alt="GATO home"></a>
+    <nav id="nav" aria-label="Pages">
+      <a href="town.html">Play</a>
+      <a href="sandbox.html">Sandbox</a>
+      <a href="climb.html">Only Up</a>
+      <a href="horror.html" aria-current="page">Horror</a>
+      <a href="maps.html">Maps</a>
+      <a href="stuff.html">Stuff</a>
+      <a href="about.html">About</a>
+      <a class="btn" href="https://discord.gg/CUHyvA29Zw">Discord</a>
+    </nav>
+    <button class="sound-btn" type="button" aria-label="Sound effects" aria-pressed="true">
+      <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h2v4H0zM2 3h1v6H2zM3 2h1v8H3zM4 1h2v10H4z"/><path class="snd-on" d="M7 4h1v4H7zM9 2h1v1h1v6h-1v1H9V9h1V3H9z"/><path class="snd-off" d="M7 4h1v1H7zM8 5h1v1h1V5h1V4h1v1h-1v1h-1v1h1v1h1v1h-1V8h-1V7H9v1H8v1H7V8h1V7h1V6H8z"/></svg>
+    </button>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h12v2H0zM0 5h12v2H0zM0 9h12v2H0z"/></svg>
+    </button>
+  </header>
+  <main id="main">
+
+    <section class="toy dark" id="toy" aria-label="Flashlight game">
+      <canvas id="hall" tabindex="0" role="img" aria-label="A dark school hallway. Move your flashlight with the mouse, a finger or the arrow keys. Keep the light on the monster to push it back."></canvas>
+      <div class="toy-title"><h1>Horror</h1></div>
+      <div class="hud" id="hud" hidden><span>Bell rings in <b id="time">60</b></span></div>
+      <canvas id="gato" class="ghost" aria-hidden="true"></canvas>
+      <div class="card" id="card">
+        <h2 id="card-h">Survive until the bell</h2>
+        <p id="card-p">Something is in the hallway. It stops when your light is on it, and it comes closer when it isn't. Your flashlight is not very reliable.</p>
+        <label class="check"><input type="checkbox" id="scare" checked> <span>Jump scare on (sudden and loud)</span></label>
+        <button class="btn" type="button" id="start">Turn on the flashlight</button>
+      </div>
+    </section>
+
+    <section class="beast" aria-labelledby="beast-h">
+      <div class="beast-pic"><img src="assets/img/cats/monster.webp" width="514" height="583" alt="A tall, thin, grey monster with pointed ears, long arms and a mouth full of teeth" data-chars="cats/monster" loading="lazy" data-torch></div>
+      <div class="beast-copy"><h2 id="beast-h">You don't want to see all of it</h2>
+        <p class="lead">Move your light over it.</p>
+        <ul><li><b>Teeth</b><span>Yes.</span></li><li><b>Arms</b><span>Longer than yours, and yours are very long.</span></li><li><b>In the light</b><span>It stops. It waits. It is patient.</span></li><li><b>In the dark</b><span>It comes closer.</span></li></ul></div>
+    </section>
+
+    <section class="board" id="board" aria-labelledby="board-h">
+      <h2 id="board-h">Do not stop to read the notice board</h2>
+      <div class="notes"><p style="--r:-3deg"><b>Lost: one homework</b>Eaten. Not by a dog.</p><p style="--r:2deg"><b>Hall monitor</b>Position filled. Position is always filled.</p><p style="--r:-1.5deg"><b>Tonight's choir practice</b>is cancelled. The singing is not us.</p><p style="--r:4deg"><b>Do not run in the hallway</b>Crossed out. Someone wrote RUN.</p><p style="--r:-2.5deg"><b>Lunch menu</b>Monday: fish. Tuesday: fish. Wednesday: you.</p><p style="--r:1.5deg"><b>Photo day</b>Smile with a normal number of teeth.</p><p style="--r:-4deg"><b>To the cat in locker 14</b>We can see your tail.</p><p style="--r:3deg"><b>Lights</b>The caretaker is aware. The caretaker is hiding.</p></div>
+    </section>
+
+    <section class="chase" aria-labelledby="chase-h">
+      <img src="assets/img/art/school-chase.webp" width="1200" height="675" alt="A wide-eyed cat runs down a school hallway lined with lockers, chased by a tall grey monster with its mouth open" data-chars="art/school-chase" loading="lazy">
+      <div class="chase-copy"><h2 id="chase-h">In the real game, you run</h2><p class="lead">You and your friends creep through an abandoned school while something hunts you down. You still move with your own arms, so when it finds you, you have to run with them.</p></div>
+    </section>
+
+    <section class="band after" aria-labelledby="after-h"><div class="wrap">
+      <div class="stack"><h2 id="after-h">More monsters are coming</h2><p class="lead">The list of things that want to eat you is still growing. Got an idea for one? Tell us in the Discord.</p>
+        <div class="row"><a class="btn" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a><a class="btn cream" href="sandbox.html">Back to somewhere safe</a></div></div>
+      <img src="assets/img/gato/torch.webp" width="442" height="570" alt="A worried Gato holding a flashlight" data-chars="gato/torch" loading="lazy">
+    </div></section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img src="assets/img/logo.webp" width="2000" height="782" alt="GATO" loading="lazy">
+        <p>A multiplayer VR game where you play as a cat. Still growing.</p>
+        <p class="row"><a class="btn" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a></p>
+        <p><span class="soon" data-sidequest="cream">Coming soon on SideQuest</span></p>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="town.html">Play</a></li>
+        <li><a href="sandbox.html">Sandbox</a></li>
+        <li><a href="climb.html">Only Up</a></li>
+        <li><a href="horror.html">Horror</a></li>
+        <li><a href="maps.html">Maps</a></li>
+        <li><a href="stuff.html">Stuff</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://discord.gg/CUHyvA29Zw">Discord</a></li>
+      </ul>
+      <div><p><strong>Content warning</strong><br>GATO contains blood, gore, violence, horror and vaping.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

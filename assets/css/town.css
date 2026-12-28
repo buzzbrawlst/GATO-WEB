@@ -1,0 +1,26 @@
+/* The Sandbox town: spawn bar, switches, and what each paw is holding. Goes on top of play.css. */
+html, body { background: #101f45; }
+#menu { background: linear-gradient(90deg, #0c1226d0, #0c122650); }
+.info p { font: 20px/1 "Gato Block", monospace; }
+kbd { font: 700 13px/1 Rubik, sans-serif; }
+
+#spawn { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; display: flex; gap: 6px; }
+#spawn button { position: relative; width: 78px; min-height: 78px; padding: 6px 2px 7px; display: grid; justify-items: center; align-content: end; gap: 5px; background: #0a0a12dc; font-size: 14px; font-weight: 500; }
+#spawn button:hover { background: var(--navy-2); } #spawn img { width: 38px; height: 38px; object-fit: contain; image-rendering: pixelated; pointer-events: none; } #spawn kbd { position: absolute; left: 6px; top: 6px; color: #f3dcb1b0; }
+#spawn .hit { animation: hit .22s; } @keyframes hit { 40% { background: var(--red); translate: 0 -6px; } }
+html:not([data-playing="1"]) :is(#spawn, #drop) { visibility: hidden; }
+
+.paws { bottom: 18px; left: 0; right: 0; translate: 0 0; justify-content: center; gap: calc(8 * 78px + 7 * 6px + 28px); } .paw { width: 78px; height: 78px; position: relative; } .paw img { display: none; width: 78%; height: 78%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.paw[data-state="tool"] { background: var(--red); } .paw[data-state="tool"] svg { display: none; } .paw[data-state="tool"] img { display: block; }
+#toast { bottom: 116px; } #drop { display: none; }
+@media (max-width: 900px) { html:not([data-touch="true"]) #spawn button { width: 58px; min-height: 66px; font-size: 14px; } html:not([data-touch="true"]) #spawn button { font-size: 0; } html:not([data-touch="true"]) .paws { bottom: 96px; gap: 14px; } #toast { bottom: 190px; } }
+
+.sws { display: grid; } .sw { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; cursor: pointer; } .sw input { width: 24px; height: 24px; margin: 0; accent-color: var(--red); } .sw kbd { margin-left: auto; background: #31314f; padding: 6px 8px; }
+#tune .go { margin: 4px 0 12px; }
+
+[data-touch="true"] #spawn { left: 0; right: 0; top: 62px; bottom: auto; translate: 0 0; overflow-x: auto; padding: 0 10px; scrollbar-width: none; touch-action: pan-x; } [data-touch="true"] #spawn button { flex: 0 0 62px; min-height: 60px; font-size: 14px; padding: 4px 0 5px; gap: 2px; } [data-touch="true"] #spawn kbd { display: none; } [data-touch="true"] #spawn img { width: 30px; height: 30px; }
+[data-touch="true"] .paws { left: auto; right: 14px; gap: 10px; bottom: calc(22px + env(safe-area-inset-bottom)); } [data-touch="true"] .paw { width: 82px; height: 82px; } [data-touch="true"] .info { display: none; }
+[data-touch="true"][data-carry="1"] #drop { display: block; position: fixed; right: 106px; bottom: calc(116px + env(safe-area-inset-bottom)); width: 82px; height: 60px; padding: 0; background: #0a0a12d8; touch-action: none; }
+html[data-tool="1"] #dot { display: block; width: 8px; height: 8px; opacity: .95; background: #fff; }
+#spawn [data-kind="gun"] img, .paw img[src*="gun"] { filter: brightness(2.6) saturate(.6); }
+@media (max-width: 480px) { .top { flex-wrap: nowrap; gap: 5px; left: 10px; } .top button { flex: 1 1 auto; padding: 0 5px; } }

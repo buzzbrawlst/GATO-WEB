@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GATO stuff</title>
+  <meta name="claude:search" content="Free fan stuff from GATO, the VR cat game: nineteen cat stickers, nine faces, wallpapers for phone and desktop, and a tool that turns Gato into plain text art with your own words in a speech bubble, ready to copy into Discord. Near-black page where every picture is made of keyboard characters.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free fan stuff from GATO, the VR cat game: nineteen cat stickers, nine faces, wallpapers for phone and desktop, and a tool that turns Gato into plain text art with your own words in a speech bubble, ready to copy into Discord. Near-black page where every picture is made of keyboard characters.">
+  <meta name="theme-color" content="#0a0a12">
+  <meta property="og:title" content="GATO stuff">
+  <meta property="og:description" content="Free fan stuff from GATO, the VR cat game: nineteen cat stickers, nine faces, wallpapers for phone and desktop, and a tool that turns Gato into plain text art with your own words in a speech bubble, ready to copy into Discord. Near-black page where every picture is made of keyboard characters.">
+  <meta property="og:image" content="assets/img/art/field-leap.webp">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-512.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/stuff.css">
+  <script defer src="assets/js/settings.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/pictures.js"></script>
+  <script defer src="assets/js/chars.js"></script>
+  <script defer src="assets/js/stuff.js"></script>
+</head>
+<body class="p-stuff">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="home" href="index.html"><img src="assets/img/logo.webp" width="2000" height="782" alt="GATO home"></a>
+    <nav id="nav" aria-label="Pages">
+      <a href="town.html">Play</a>
+      <a href="sandbox.html">Sandbox</a>
+      <a href="climb.html">Only Up</a>
+      <a href="horror.html">Horror</a>
+      <a href="maps.html">Maps</a>
+      <a href="stuff.html" aria-current="page">Stuff</a>
+      <a href="about.html">About</a>
+      <a class="btn" href="https://discord.gg/CUHyvA29Zw">Discord</a>
+    </nav>
+    <button class="sound-btn" type="button" aria-label="Sound effects" aria-pressed="true">
+      <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h2v4H0zM2 3h1v6H2zM3 2h1v8H3zM4 1h2v10H4z"/><path class="snd-on" d="M7 4h1v4H7zM9 2h1v1h1v6h-1v1H9V9h1V3H9z"/><path class="snd-off" d="M7 4h1v1H7zM8 5h1v1h1V5h1V4h1v1h-1v1h-1v1h1v1h1v1h-1V8h-1V7H9v1H8v1H7V8h1V7h1V6H8z"/></svg>
+    </button>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h12v2H0zM0 5h12v2H0zM0 9h12v2H0z"/></svg>
+    </button>
+  </header>
+  <main id="main">
+
+    <section class="maker" aria-labelledby="maker-h">
+      <div class="maker-side">
+        <h1 id="maker-h">Gato, in plain text</h1>
+        <p class="lead">Made of nothing but keys. Give him something to say, then paste him into Discord.</p>
+        <label for="say">What he says</label><input id="say" type="text" maxlength="60" value="let me in" autocomplete="off">
+        <fieldset id="who"><legend>Which Gato</legend><label><input type="radio" name="who" value="moods/calm"><span>Calm</span></label><label><input type="radio" name="who" value="moods/happy"><span>Happy</span></label><label><input type="radio" name="who" value="moods/shocked" checked><span>Shocked</span></label><label><input type="radio" name="who" value="moods/smug"><span>Smug</span></label><label><input type="radio" name="who" value="moods/sad"><span>Sad</span></label><label><input type="radio" name="who" value="moods/angry"><span>Angry</span></label><label><input type="radio" name="who" value="moods/sly"><span>Sly</span></label><label><input type="radio" name="who" value="moods/sleepy"><span>Sleepy</span></label><label><input type="radio" name="who" value="moods/dazed"><span>Dazed</span></label></fieldset>
+        <fieldset id="wide"><legend>How big</legend><label><input type="radio" name="wide" value="30"><span>Fits a phone</span></label><label><input type="radio" name="wide" value="46" checked><span>Fits a computer</span></label></fieldset>
+        <div class="row"><button type="button" class="btn" id="copy-text">Copy for Discord</button><p id="text-note" aria-live="polite"></p></div>
+      </div>
+      <pre id="text" tabindex="0" aria-label="Gato as text art"></pre>
+    </section>
+
+    <section class="band stick" id="stickers" aria-labelledby="stick-h">
+      <div class="wrap top-line"><h2 id="stick-h">Stickers</h2><p class="lead">See-through backgrounds, ready to stick on things. Press and hold one, or right-click it, to save the picture. Tap one to shake it to bits.</p></div>
+      <div class="sheet-of"><button type="button" style="--a:0.814" aria-label="Gato waving"><img src="assets/img/gato/wave.webp" width="521" height="640" alt="Gato waving" data-chars="gato/wave" loading="lazy"></button><button type="button" style="--a:1.003" aria-label="A tan cat, both arms up"><img src="assets/img/gato/hooray.webp" width="580" height="578" alt="A tan cat, both arms up" data-chars="gato/hooray" loading="lazy"></button><button type="button" style="--a:0.939" aria-label="Gato with a rocket launcher"><img src="assets/img/gato/rocket.webp" width="432" height="460" alt="Gato with a rocket launcher" data-chars="gato/rocket" loading="lazy"></button><button type="button" style="--a:0.384" aria-label="Gato hanging by one paw"><img src="assets/img/gato/hang.webp" width="246" height="640" alt="Gato hanging by one paw" data-chars="gato/hang" loading="lazy"></button><button type="button" style="--a:0.767" aria-label="Gato hugging a barrel"><img src="assets/img/gato/barrel.webp" width="408" height="532" alt="Gato hugging a barrel" data-chars="gato/barrel" loading="lazy"></button><button type="button" style="--a:0.817" aria-label="A grey cat hiding behind his paws"><img src="assets/img/gato/spooked.webp" width="376" height="460" alt="A grey cat hiding behind his paws" data-chars="gato/spooked" loading="lazy"></button><button type="button" style="--a:0.972" aria-label="An angry tan cat with a gun"><img src="assets/img/gato/gun.webp" width="420" height="432" alt="An angry tan cat with a gun" data-chars="gato/gun" loading="lazy"></button><button type="button" style="--a:1.767" aria-label="A grey cat leaping"><img src="assets/img/gato/leap.webp" width="760" height="430" alt="A grey cat leaping" data-chars="gato/leap" loading="lazy"></button><button type="button" style="--a:0.856" aria-label="Gato in a cloud"><img src="assets/img/gato/vape.webp" width="548" height="640" alt="Gato in a cloud" data-chars="gato/vape" loading="lazy"></button><button type="button" style="--a:0.612" aria-label="Gato sulking"><img src="assets/img/gato/sulk.webp" width="290" height="474" alt="Gato sulking" data-chars="gato/sulk" loading="lazy"></button><button type="button" style="--a:0.559" aria-label="A grey cat lifting a crate"><img src="assets/img/gato/crate.webp" width="358" height="640" alt="A grey cat lifting a crate" data-chars="gato/crate" loading="lazy"></button><button type="button" style="--a:1.914" aria-label="Gato shrugging"><img src="assets/img/gato/shrug.webp" width="760" height="397" alt="Gato shrugging" data-chars="gato/shrug" loading="lazy"></button><button type="button" style="--a:0.753" aria-label="Gato climbing, from behind"><img src="assets/img/gato/climb.webp" width="440" height="584" alt="Gato climbing, from behind" data-chars="gato/climb" loading="lazy"></button><button type="button" style="--a:0.714" aria-label="A tan cat pointing at you"><img src="assets/img/gato/point.webp" width="410" height="574" alt="A tan cat pointing at you" data-chars="gato/point" loading="lazy"></button><button type="button" style="--a:0.721" aria-label="Gato with yarn"><img src="assets/img/gato/yarn.webp" width="382" height="530" alt="Gato with yarn" data-chars="gato/yarn" loading="lazy"></button><button type="button" style="--a:0.775" aria-label="A worried Gato with a flashlight"><img src="assets/img/gato/torch.webp" width="442" height="570" alt="A worried Gato with a flashlight" data-chars="gato/torch" loading="lazy"></button><button type="button" style="--a:0.58" aria-label="A tan cat and a beach ball"><img src="assets/img/gato/ball.webp" width="371" height="640" alt="A tan cat and a beach ball" data-chars="gato/ball" loading="lazy"></button><button type="button" style="--a:1.13" aria-label="Gato running"><img src="assets/img/gato/run.webp" width="662" height="586" alt="Gato running" data-chars="gato/run" loading="lazy"></button><button type="button" style="--a:0.509" aria-label="Gato sitting, half asleep"><img src="assets/img/gato/sit.webp" width="326" height="640" alt="Gato sitting, half asleep" data-chars="gato/sit" loading="lazy"></button></div>
+    </section>
+
+    <section class="band faces" aria-labelledby="faces-h">
+      <div class="wrap top-line"><h2 id="faces-h">Nine faces for nine moods</h2><p class="lead">Good for server emoji. Save them the same way.</p></div>
+      <div class="nine"><figure><img src="assets/img/moods/calm.webp" width="760" height="760" alt="Calm Gato" data-chars="moods/calm" loading="lazy"><figcaption>Calm</figcaption></figure><figure><img src="assets/img/moods/happy.webp" width="760" height="760" alt="Happy Gato" data-chars="moods/happy" loading="lazy"><figcaption>Happy</figcaption></figure><figure><img src="assets/img/moods/shocked.webp" width="760" height="760" alt="Shocked Gato" data-chars="moods/shocked" loading="lazy"><figcaption>Shocked</figcaption></figure><figure><img src="assets/img/moods/smug.webp" width="760" height="760" alt="Smug Gato" data-chars="moods/smug" loading="lazy"><figcaption>Smug</figcaption></figure><figure><img src="assets/img/moods/sad.webp" width="760" height="760" alt="Sad Gato" data-chars="moods/sad" loading="lazy"><figcaption>Sad</figcaption></figure><figure><img src="assets/img/moods/angry.webp" width="760" height="760" alt="Angry Gato" data-chars="moods/angry" loading="lazy"><figcaption>Angry</figcaption></figure><figure><img src="assets/img/moods/sly.webp" width="760" height="760" alt="Sly Gato" data-chars="moods/sly" loading="lazy"><figcaption>Sly</figcaption></figure><figure><img src="assets/img/moods/sleepy.webp" width="760" height="760" alt="Sleepy Gato" data-chars="moods/sleepy" loading="lazy"><figcaption>Sleepy</figcaption></figure><figure><img src="assets/img/moods/dazed.webp" width="760" height="760" alt="Dazed Gato" data-chars="moods/dazed" loading="lazy"><figcaption>Dazed</figcaption></figure></div>
+    </section>
+
+    <section class="band walls" aria-labelledby="walls-h">
+      <div class="wrap"><h2 id="walls-h">Wallpapers</h2>
+        <div class="desks"><figure><img src="assets/img/walls/desk-letters.webp" width="1920" height="1080" alt="Desktop wallpaper: Gato, all letters" loading="lazy"><figcaption>All letters</figcaption></figure><figure><img src="assets/img/walls/desk-colour.webp" width="1920" height="1080" alt="Desktop wallpaper: Gato, coloured letters" loading="lazy"><figcaption>Coloured letters</figcaption></figure><figure><img src="assets/img/walls/desk-real.webp" width="1920" height="1080" alt="Desktop wallpaper: Gato, the real one" loading="lazy"><figcaption>The real one</figcaption></figure></div>
+        <div class="phones"><figure><img src="assets/img/walls/phone-letters.webp" width="1080" height="2340" alt="Phone wallpaper: Gato, all letters" loading="lazy"></figure><figure><img src="assets/img/walls/phone-colour.webp" width="1080" height="2340" alt="Phone wallpaper: Gato, coloured letters" loading="lazy"></figure><figure><img src="assets/img/walls/phone-real.webp" width="1080" height="2340" alt="Phone wallpaper: Gato, the real one" loading="lazy"></figure>
+          <div class="stack"><p class="lead">One set for computers, one for phones. On the phone ones he sits at the bottom, out of the way of the clock.</p><a class="btn cream" href="https://discord.gg/CUHyvA29Zw">Show us in the Discord</a></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img src="assets/img/logo.webp" width="2000" height="782" alt="GATO" loading="lazy">
+        <p>A multiplayer VR game where you play as a cat. Still growing.</p>
+        <p class="row"><a class="btn" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a></p>
+        <p><span class="soon" data-sidequest="cream">Coming soon on SideQuest</span></p>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="town.html">Play</a></li>
+        <li><a href="sandbox.html">Sandbox</a></li>
+        <li><a href="climb.html">Only Up</a></li>
+        <li><a href="horror.html">Horror</a></li>
+        <li><a href="maps.html">Maps</a></li>
+        <li><a href="stuff.html">Stuff</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://discord.gg/CUHyvA29Zw">Discord</a></li>
+      </ul>
+      <div><p><strong>Content warning</strong><br>GATO contains blood, gore, violence, horror and vaping.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

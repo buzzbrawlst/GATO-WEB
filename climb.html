@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GATO Only Up</title>
+  <meta name="claude:search" content="A free 3D climb in the browser from the makers of GATO, the VR cat game. Start on the roof of a shop in a rainy town and climb 250 metres through stacked houses, a standing block of water, a school, a giant cat tree and the clouds to a door on the moon. Falls are real. Checkpoints are optional.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#1d1e3c">
+  <meta name="description" content="Climb 250 metres from a shop roof to a door on the moon, right in your browser. Try not to fall.">
+  <meta property="og:title" content="GATO Only Up">
+  <meta property="og:image" content="assets/img/art/only-up.webp">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/play.css">
+  <link rel="stylesheet" href="assets/css/climb.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/vendor/three.min.js"></script>
+  <script defer src="assets/js/vendor/rapier.min.js"></script>
+  <script defer src="assets/js/model/gato-model.js"></script>
+  <script defer src="assets/js/gato3d.js"></script>
+  <script defer src="assets/js/through.js"></script>
+  <script defer src="assets/js/player.js"></script>
+  <script defer src="assets/js/input.js"></script>
+  <script defer src="assets/js/town/town-model.js"></script>
+  <script defer src="assets/js/town/town-textures.js"></script>
+  <script defer src="assets/js/climb/climb-model.js"></script>
+  <script defer src="assets/js/climb/climb-textures.js"></script>
+  <script defer src="assets/js/town/town.js"></script>
+  <script defer src="assets/js/town/cats.js"></script>
+  <script defer src="assets/js/climb/main.js"></script>
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="Gato climbing a tower of lost things, in 3D"></canvas>
+  <div id="dot" aria-hidden="true"></div>
+  <div id="wet" aria-hidden="true"></div>
+  <div class="info"><div class="h"><span id="height">0</span><small>M</small></div><p id="zone"></p><p id="time">0:00</p><p id="best"></p></div>
+  <div id="rail" aria-hidden="true"><b id="flag" hidden></b><b id="me"></b></div>
+  <div class="top"><button id="cam" type="button">Paws view</button><button id="again" type="button">Restart</button><button id="tune-btn" type="button" aria-expanded="false" aria-controls="tune">Settings</button><button id="pause" type="button">Help</button><button class="sound-btn" type="button" aria-label="Sound effects">Sound</button></div>
+  <div id="toast" role="status"></div>
+  <div class="paws"><button class="paw" id="paw-l" type="button" tabindex="-1" aria-label="Left paw"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h3v4H5zM9 1h3v4H9zM1 4h3v4H1zM13 4h2v4h-2zM5 7h6v1h1v2h1v4h-3v-1H7v1H4v-4h1z"/></svg></button><button class="paw" id="paw-r" type="button" tabindex="-1" aria-label="Right paw"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h3v4H5zM9 1h3v4H9zM1 4h3v4H1zM13 4h2v4h-2zM5 7h6v1h1v2h1v4h-3v-1H7v1H4v-4h1z"/></svg></button></div>
+  <button id="jump" type="button">Jump</button><div id="stick" aria-hidden="true"><div id="knob"></div></div>
+
+  <section id="tune" hidden aria-label="Settings"><h2>Settings <button id="tune-x" type="button">Done</button></h2><div id="dials"></div></section>
+
+  <div id="menu"><div class="sheet">
+    <div class="head"><h1>Only Up</h1><a class="back" href="index.html">Back to the website</a></div>
+    <p id="lead">You start on the roof of the GATO Mart. There's a door on the moon, 250 metres up. Everything in between is somebody's lost property.</p>
+    <fieldset id="modes"><legend>What happens when you fall?</legend>
+      <label><input type="radio" name="mode" value="real"><b>Real falls</b><span>You land wherever you land. Climb back up.</span></label>
+      <label><input type="radio" name="mode" value="easy"><b>Checkpoints</b><span>You go back to the start of the zone you're in.</span></label>
+    </fieldset>
+    <dl class="keys for-mouse">
+      <div><dt>W A S D, Shift, Space</dt><dd>Run, run faster, jump</dd></div>
+      <div><dt>Left or right mouse button</dt><dd>Hold to grab with that paw (or Q and E)</dd></div>
+      <div><dt>Pull the mouse down</dt><dd>Haul yourself up. Holding W climbs steadily</dd></div>
+      <div><dt>V, R, T, Esc</dt><dd>Swap camera, start over, settings, this help</dd></div>
+    </dl>
+    <dl class="keys for-touch">
+      <div><dt>Left thumb, right side</dt><dd>Drag to run, drag to look</dd></div>
+      <div><dt>Paw buttons</dt><dd>Hold to grab. Slide down while holding to haul yourself up</dd></div>
+    </dl>
+    <p id="best2" hidden></p>
+    <div class="go"><button class="big" id="play" type="button" disabled>Loading</button><button id="fresh" type="button" hidden>Start over</button><a class="btnlink" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a><span>Your climb is saved on this device, so you can stop whenever you like.</span></div>
+  </div></div>
+
+  <div id="wash" aria-hidden="true"></div>
+  <div id="won" hidden role="dialog" aria-labelledby="won-h"><div class="sheet">
+    <h1 id="won-h">You found the exit</h1>
+    <div id="won-time"></div>
+    <p id="won-text"></p>
+    <div class="go"><a class="btnlink" href="https://discord.gg/CUHyvA29Zw">Show off in the Discord</a><button id="won-copy" type="button">Copy my time</button><button id="won-again" type="button">Climb again</button><button id="won-stay" type="button">Stay on the moon</button></div>
+  </div></div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GATO Sandbox</title>
+  <meta name="claude:search" content="The Sandbox gamemode of GATO, playable two ways in the browser. At the top, a side-on physics sandbox with 3D cats: drop cats, crates, barrels, balls and yarn, then grab, shoot, launch rockets or blow vape clouds at them, with slow motion, a blood switch and two maps. Below it, a free 3D town to explore, things to spawn, six things to try and the controls.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Sandbox gamemode of GATO, playable two ways in the browser. At the top, a side-on physics sandbox with 3D cats: drop cats, crates, barrels, balls and yarn, then grab, shoot, launch rockets or blow vape clouds at them, with slow motion, a blood switch and two maps. Below it, a free 3D town to explore, things to spawn, six things to try and the controls.">
+  <meta name="theme-color" content="#0a0a12">
+  <meta property="og:title" content="GATO Sandbox">
+  <meta property="og:description" content="The Sandbox gamemode of GATO, playable two ways in the browser. At the top, a side-on physics sandbox with 3D cats: drop cats, crates, barrels, balls and yarn, then grab, shoot, launch rockets or blow vape clouds at them, with slow motion, a blood switch and two maps. Below it, a free 3D town to explore, things to spawn, six things to try and the controls.">
+  <meta property="og:image" content="assets/img/art/field-leap.webp">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-512.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/games.css">
+  <script defer src="assets/js/settings.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/vendor/matter.min.js"></script>
+  <script defer src="assets/js/vendor/three.min.js"></script>
+  <script defer src="assets/js/model/gato-model.js"></script>
+  <script defer src="assets/js/gato3d.js"></script>
+  <script defer src="assets/js/ragdoll.js"></script>
+  <script defer src="assets/js/pictures.js"></script>
+  <script defer src="assets/js/chars.js"></script>
+  <script defer src="assets/js/sandbox.js"></script>
+</head>
+<body class="p-sandbox">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="home" href="index.html"><img src="assets/img/logo.webp" width="2000" height="782" alt="GATO home"></a>
+    <nav id="nav" aria-label="Pages">
+      <a href="town.html">Play</a>
+      <a href="sandbox.html" aria-current="page">Sandbox</a>
+      <a href="climb.html">Only Up</a>
+      <a href="horror.html">Horror</a>
+      <a href="maps.html">Maps</a>
+      <a href="stuff.html">Stuff</a>
+      <a href="about.html">About</a>
+      <a class="btn" href="https://discord.gg/CUHyvA29Zw">Discord</a>
+    </nav>
+    <button class="sound-btn" type="button" aria-label="Sound effects" aria-pressed="true">
+      <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h2v4H0zM2 3h1v6H2zM3 2h1v8H3zM4 1h2v10H4z"/><path class="snd-on" d="M7 4h1v4H7zM9 2h1v1h1v6h-1v1H9V9h1V3H9z"/><path class="snd-off" d="M7 4h1v1H7zM8 5h1v1h1V5h1V4h1v1h-1v1h-1v1h1v1h1v1h-1V8h-1V7H9v1H8v1H7V8h1V7h1V6H8z"/></svg>
+    </button>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h12v2H0zM0 5h12v2H0zM0 9h12v2H0z"/></svg>
+    </button>
+  </header>
+  <main id="main">
+
+    <section class="toy" id="toy" aria-label="Sandbox toy">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="sand" tabindex="0" role="img" aria-label="A physics toy. Choose a tool below, then click or tap the field. With the keyboard, press 1 to 9 to choose and Enter to use it."></canvas>
+      <div class="toy-title"><h1>Sandbox</h1><p id="hint">Pick something, then click the field.</p></div>
+      <div class="toy-opts">
+        <button type="button" class="opt" id="map">Rainy town</button>
+        <button type="button" class="opt" id="slow" aria-pressed="false">Slow-mo</button>
+        <button type="button" class="opt" id="blood" aria-pressed="true">Blood</button>
+        <button type="button" class="opt" id="clear">Clean up</button>
+      </div>
+      <div class="tools" id="tools">
+        <div role="group" aria-label="Spawn">
+          <button type="button" class="tool" data-tool="cat" aria-pressed="false"><img src="assets/img/heads/calm.webp" alt="" width="44" height="44"><span>Cat</span></button><button type="button" class="tool" data-tool="crate" aria-pressed="false"><img src="assets/img/props/crate.webp" alt="" width="44" height="44"><span>Crate</span></button><button type="button" class="tool" data-tool="barrel" aria-pressed="false"><img src="assets/img/props/barrel.svg" alt="" width="44" height="44"><span>Barrel</span></button><button type="button" class="tool" data-tool="ball" aria-pressed="false"><img src="assets/img/props/ball.webp" alt="" width="44" height="44"><span>Ball</span></button><button type="button" class="tool" data-tool="yarn" aria-pressed="false"><img src="assets/img/props/yarn.webp" alt="" width="44" height="44"><span>Yarn</span></button>
+        </div>
+        <div role="group" aria-label="Use">
+          <button type="button" class="tool" data-tool="paw" aria-pressed="true"><img src="assets/img/props/paw.svg" alt="" width="44" height="44"><span>Grab</span></button><button type="button" class="tool" data-tool="gun" aria-pressed="false"><img src="assets/img/props/gun.svg" alt="" width="44" height="44"><span>Gun</span></button><button type="button" class="tool" data-tool="rocket" aria-pressed="false"><img src="assets/img/props/rocket.svg" alt="" width="44" height="44"><span>Rocket</span></button><button type="button" class="tool" data-tool="vape" aria-pressed="false"><img src="assets/img/props/vape.svg" alt="" width="44" height="44"><span>Vape</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lead-pic" id="town" aria-labelledby="sb">
+      <img src="assets/img/art/town.webp" width="1600" height="900" alt="Gato at a crossroads in a rainy town at night, with two other cats and the lit up GATO Mart" data-chars="art/town" loading="lazy">
+      <div class="lead-copy">
+        <h2 id="sb">Now go inside</h2>
+        <p>The 3D Sandbox is a whole town in the rain. Climb it, swim in it, smash its windows, and spawn whatever you like.</p>
+        <div class="row"><a class="btn" href="town.html">Play the 3D Sandbox</a><a class="btn cream" href="play.html">Practise moving first</a></div>
+      </div>
+    </section>
+
+    <section class="band spawn" aria-labelledby="spawn-h">
+      <div class="wrap">
+        <div class="spawn-list"><h2 id="spawn-h">Spawn it. Stack it. Blow it up.</h2>
+          <div class="picks" id="picks" role="group" aria-label="Things you can spawn"><button type="button" data-key="items/crate" data-line="Stack them. Climb the stack. Regret the stack." aria-pressed="false">Crates</button><button type="button" data-key="items/barrel" data-line="Explosive. Barrel. You can work out the rest." aria-pressed="true">Explosive barrels</button><button type="button" data-key="items/gun" data-line="Point the loud end away from your friends. Or don't." aria-pressed="false">Guns</button><button type="button" data-key="items/rocket" data-line="For when the problem is over there and you would like it to be everywhere." aria-pressed="false">Rocket launchers</button><button type="button" data-key="items/vape" data-line="A cat in a cloud. Nobody asked for it, and here it is." aria-pressed="false">Vapes</button><button type="button" data-key="items/yarn" data-line="Rolls downhill. So will you, right behind it." aria-pressed="false">Yarn</button><button type="button" data-key="items/ball" data-line="The one thing here that cannot hurt you. Probably." aria-pressed="false">Beach balls</button></div>
+          <p id="pick-line" class="lead" aria-live="polite">Explosive. Barrel. You can work out the rest.</p></div>
+        <button type="button" class="spawn-pic" id="spawn-pic" aria-label="Poke it"><img src="assets/img/items/barrel.webp" width="357" height="520" alt="A red explosive barrel" data-chars="items/barrel" loading="lazy"></button>
+      </div>
+    </section>
+
+    <section class="places" aria-label="Around the town">
+      <figure><img src="assets/img/art/town-lake.webp" width="1200" height="675" alt="Gato on a wooden dock at night, with lamps shining on the lake and willows on the shore" data-chars="art/town-lake" loading="lazy"><figcaption><b>The lake</b>Swim out to the raft, or jump off the tower at the end of the dock.</figcaption></figure>
+      <figure><img src="assets/img/art/town-pool.webp" width="1200" height="675" alt="A tiled indoor swimming pool lit green, with beach balls in the water" data-chars="art/town-pool" loading="lazy"><figcaption><b>The pool</b>Always open. Nobody ever comes to turn the lights off.</figcaption></figure>
+      <figure><img src="assets/img/art/town-boom.webp" width="1200" height="675" alt="Barrels exploding in an empty parking lot in front of the pool building" data-chars="art/town-boom" loading="lazy"><figcaption><b>The parking lot</b>Somebody left five barrels very close together.</figcaption></figure>
+    </section>
+
+    <section class="band todo" aria-labelledby="todo-h">
+      <div class="wrap">
+        <div class="todo-side"><h2 id="todo-h">Six things to try</h2><p class="lead" id="todo-p">Do them in the 3D town and they tick themselves off here.</p><img src="assets/img/gato/rocket.webp" width="432" height="460" alt="Gato hugging a rocket launcher with a very innocent face" data-chars="gato/rocket" loading="lazy"></div>
+        <ol id="todo"><li data-done="roof"><b>Stand on top of the GATO Mart</b><span>There is a drainpipe. You have arms.</span></li><li data-done="window"><b>Leap through a window</b><span>It is quicker than the door.</span></li><li data-done="chain"><b>Set off 4 barrels in a row</b><span>Somebody left five in the parking lot.</span></li><li data-done="fly"><b>Launch yourself with a rocket</b><span>Aim at your own feet. Trust us.</span></li><li data-done="raft"><b>Swim to the raft</b><span>Out in the middle of the lake.</span></li><li data-done="cloud"><b>Blow the biggest cloud</b><span>Hold the button for as long as you dare.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="band ctrl" aria-labelledby="ctrl-h">
+      <div class="wrap"><h2 id="ctrl-h">Which button is which in the 3D town</h2>
+        <dl><div><dt>1 to 8</dt><dd>Spawn something in front of you</dd></div><div><dt>W A S D</dt><dd>Run. Hold Shift to run faster</dd></div><div><dt>Space</dt><dd>Jump</dd></div><div><dt>Mouse buttons</dt><dd>Grab with that paw. If it holds a gun, fire it</dd></div><div><dt>F</dt><dd>Throw or drop it</dd></div><div><dt>N and M</dt><dd>Night on or off, rain on or off</dd></div></dl>
+        <p>On a phone or tablet there are buttons on the screen instead. In the real game you use your real arms.</p></div>
+    </section>
+
+    <section class="duo" aria-label="Where next">
+      <a class="pic" href="climb.html"><img src="assets/img/zones/space.webp" width="1280" height="720" alt="A door with an exit sign standing on the moon" data-chars="zones/space" loading="lazy"><span class="cap"><b>Too easy? Go up.</b><span>Only Up starts on the roof of this very shop.</span></span></a>
+      <a class="pic" href="horror.html"><img src="assets/img/maps/school.webp" width="1200" height="675" alt="A dark blue school hallway lined with lockers" data-chars="maps/school" loading="lazy"><span class="cap"><b>Too cheerful?</b><span>Try Horror.</span></span></a>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img src="assets/img/logo.webp" width="2000" height="782" alt="GATO" loading="lazy">
+        <p>A multiplayer VR game where you play as a cat. Still growing.</p>
+        <p class="row"><a class="btn" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a></p>
+        <p><span class="soon" data-sidequest="cream">Coming soon on SideQuest</span></p>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="town.html">Play</a></li>
+        <li><a href="sandbox.html">Sandbox</a></li>
+        <li><a href="climb.html">Only Up</a></li>
+        <li><a href="horror.html">Horror</a></li>
+        <li><a href="maps.html">Maps</a></li>
+        <li><a href="stuff.html">Stuff</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://discord.gg/CUHyvA29Zw">Discord</a></li>
+      </ul>
+      <div><p><strong>Content warning</strong><br>GATO contains blood, gore, violence, horror and vaping.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GATO Sandbox: the town</title>
+  <meta name="claude:search" content="A free 3D sandbox in the browser from the makers of GATO, the VR cat game. A rainy town at night with a shop, a pool, a lake and houses you can climb. Spawn cats, crates, barrels, guns, rocket launchers and vapes, smash windows and set off chain explosions.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#1d1e3c">
+  <meta name="description" content="Spawn things, climb things and blow things up in a rainy town, right in your browser.">
+  <meta property="og:title" content="GATO Sandbox: the town">
+  <meta property="og:image" content="assets/img/art/town.webp">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/play.css">
+  <link rel="stylesheet" href="assets/css/town.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/vendor/three.min.js"></script>
+  <script defer src="assets/js/vendor/rapier.min.js"></script>
+  <script defer src="assets/js/model/gato-model.js"></script>
+  <script defer src="assets/js/gato3d.js"></script>
+  <script defer src="assets/js/through.js"></script>
+  <script defer src="assets/js/player.js"></script>
+  <script defer src="assets/js/input.js"></script>
+  <script defer src="assets/js/town/town-model.js"></script>
+  <script defer src="assets/js/town/town-textures.js"></script>
+  <script defer src="assets/js/town/town.js"></script>
+  <script defer src="assets/js/town/cats.js"></script>
+  <script defer src="assets/js/town/toys.js"></script>
+  <script defer src="assets/js/town/main.js"></script>
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="The rainy town, in 3D, with Gato"></canvas>
+  <div id="dot" aria-hidden="true"></div>
+  <div class="info"><p>Things to try</p><ul id="goals"></ul></div>
+  <div class="top"><button id="cam" type="button">Paws view</button><button id="again" type="button">Restart</button><button id="tune-btn" type="button" aria-expanded="false" aria-controls="tune">Settings</button><button id="pause" type="button">Help</button><button class="sound-btn" type="button" aria-label="Sound effects">Sound</button></div>
+  <div id="toast" role="status"></div>
+  <div class="paws"><button class="paw" id="paw-l" type="button" tabindex="-1" aria-label="Left paw"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h3v4H5zM9 1h3v4H9zM1 4h3v4H1zM13 4h2v4h-2zM5 7h6v1h1v2h1v4h-3v-1H7v1H4v-4h1z"/></svg><img alt="" width="40" height="40"></button><button class="paw" id="paw-r" type="button" tabindex="-1" aria-label="Right paw"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h3v4H5zM9 1h3v4H9zM1 4h3v4H1zM13 4h2v4h-2zM5 7h6v1h1v2h1v4h-3v-1H7v1H4v-4h1z"/></svg><img alt="" width="40" height="40"></button></div>
+  <div id="spawn" role="group" aria-label="Spawn"></div>
+  <button id="drop" type="button">Drop</button><button id="jump" type="button">Jump</button><div id="stick" aria-hidden="true"><div id="knob"></div></div>
+
+  <section id="tune" hidden aria-label="Settings"><h2>Settings <button id="tune-x" type="button">Done</button></h2><div class="sws"><label class="sw"><input type="checkbox" id="sw-night">Night<kbd class="for-mouse">N</kbd></label><label class="sw"><input type="checkbox" id="sw-rain">Rain<kbd class="for-mouse">M</kbd></label><label class="sw"><input type="checkbox" id="sw-blood">Blood<kbd class="for-mouse">B</kbd></label><label class="sw"><input type="checkbox" id="sw-slow">Slow motion<kbd class="for-mouse">X</kbd></label></div><div class="go"><button id="tidy" type="button">Tidy up the town</button></div><div id="dials"></div></section>
+
+  <div id="menu"><div class="sheet">
+    <div class="head"><h1>Sandbox</h1><a class="back" href="sandbox.html">Back to the website</a></div>
+    <p id="lead">It's late, it's raining, and nobody is going to stop you. Spawn what you like. Climb what you like. Break most of it.</p>
+    <dl class="keys for-mouse">
+      <div><dt>1 to 8</dt><dd>Spawn something in front of you</dd></div>
+      <div><dt>W A S D, Shift, Space</dt><dd>Run, run faster, jump</dd></div>
+      <div><dt>Left or right mouse button</dt><dd>Grab with that paw (or Q and E). If it holds a gun, fire it</dd></div>
+      <div><dt>F</dt><dd>Throw or drop what you're holding</dd></div>
+      <div><dt>Pull the mouse down on a wall</dt><dd>Haul yourself up. W climbs steadily</dd></div>
+      <div><dt>V, R, T, Esc</dt><dd>Swap camera, back to start, settings, this help</dd></div>
+    </dl>
+    <dl class="keys for-touch">
+      <div><dt>Left thumb, right side</dt><dd>Drag to run, drag to look</dd></div>
+      <div><dt>Top row</dt><dd>Tap to spawn something in front of you</dd></div>
+      <div><dt>Paw buttons</dt><dd>Hold to grab. If that paw has a gun, hold to fire</dd></div>
+      <div><dt>Slide down while holding a paw</dt><dd>Haul yourself up a wall</dd></div>
+    </dl>
+    <div class="go"><button class="big" id="play" type="button" disabled>Loading</button><a class="btnlink" href="https://discord.gg/CUHyvA29Zw">Join the Discord</a><span>Contains blood, violence and vaping. Blood can be switched off in Settings.</span></div>
+  </div></div>
+</body>
+</html>
