@@ -79,10 +79,7 @@ p { margin: 0; max-width: 60ch; text-wrap: pretty; }
 .btn:focus-visible { outline: 0; box-shadow: none; text-decoration: underline 3px; text-underline-offset: 6px; filter: brightness(1.2); }
 .btn.navy { --bg: var(--navy); --lip: #0f1026; }
 .btn.cream { --bg: var(--cream); --fg: var(--navy); --lip: #cfae78; }
-/* "Coming soon on SideQuest": looks like a sign, not a button, until there is a link */
-.soon { --z: 0; display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 18px; font-weight: 700; line-height: 1.2; background: #fbf1dce6; color: var(--navy); clip-path: var(--corners); }
-.soon::before { content: ""; width: 12px; height: 12px; background: var(--red); animation: soon 1.6s steps(2) infinite; }
-@keyframes soon { 50% { opacity: .25; } }
+.btn.dim { --bg: #31314f; --lip: #1c1c38; }
 .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
 /* bands with a pixel-grass top edge */

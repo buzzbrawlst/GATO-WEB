@@ -29,6 +29,6 @@ Shared: `assets/js/site.js` (menu, sound effects, parallax), `assets/js/gato3d.j
 - Any picture can be built from keyboard characters: `<img data-chars="art/town">` with `pictures.js` and `chars.js` loaded. The name is a key in `pictures.js`, which holds a tiny copy of each picture
   (a page opened straight from disk is not allowed to read its own image files). New picture: shrink it to about 150px, save it as WebP, and add it there as base64. Without a key you just get the normal picture.
 - The header and footer are repeated in each page, so change links in all of them.
-- Before going live, make the `og:image` links full URLs (`https://your-site/...`) so Discord previews show the art.
+- The `og:image` links are full URLs to `https://buzzbrawlst.github.io/GATO-WEB/`, because Discord previews need that. If the site moves, change them in every page.
 
 Third-party: three.js r170 (MIT), Rapier 0.14 (Apache 2.0), Matter.js (MIT), licences alongside them. Rubik (SIL Open Font License).

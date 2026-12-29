@@ -93,11 +93,9 @@ window.Gato = (() => {
     if (on) sound.meow(); else if (ctx) ctx.suspend();
   });
 
-  /* ---------- SideQuest: a sign until assets/js/settings.js has a link, then a button ---------- */
+  /* ---------- SideQuest buttons go to the link in assets/js/settings.js ---------- */
   const site = window.GATO_SITE || {}, sq = /^https:\/\//.test(site.sidequest || "") ? site.sidequest : "";
-  if (sq) for (const sign of document.querySelectorAll("[data-sidequest]")) {
-    const a = Object.assign(document.createElement("a"), { className: "btn " + sign.dataset.sidequest, href: sq, textContent: "Get it on SideQuest" }); sign.replaceWith(a);
-  }
+  if (sq) for (const a of document.querySelectorAll("a[data-sidequest]")) a.href = sq;
 
   /* ---------- scenes: sprites drift with the pointer by their depth (--d) ---------- */
   if (!calm) for (const scene of document.querySelectorAll(".scene[data-parallax]")) {
